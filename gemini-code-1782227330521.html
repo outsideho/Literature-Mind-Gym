@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Literature Mind Gym</title>
+    <style>
+        :root {
+            --bg-color: #f4edd9;
+            --card-color: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #8e44ad;
+            --success-color: #27ae60;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-color);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #d3c2a3;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+
+        .dashboard {
+            display: flex;
+            justify-content: space-around;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+        }
+
+        .stat-box {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            color: #e67e22;
+            display: block;
+        }
+
+        .status-banner {
+            text-align: center;
+            padding: 10px;
+            background-color: #e8f4f8;
+            border-left: 5px solid #3498db;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .medal-box {
+            background: #fffdf3;
+            border: 1px solid #f1c40f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .medal-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #b7950b;
+        }
+
+        .medal-container {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 8px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .medal-slot {
+            aspect-ratio: 1;
+            background: #eaeded;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #bdc3c7;
+            border: 1px dashed #95a5a6;
+        }
+
+        .medal-slot.earned {
+            background: #f9e79f;
+            border: 1px solid #f1c40f;
+            color: #b7950b;
+            animation: pop 0.3s ease-in-out;
+        }
+
+        .quiz-area {
+            margin-bottom: 25px;
+        }
+
+        .source-info {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question {
+            font-size: 1.6rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fdfefe;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background-color: #fff;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            padding: 18px 25px;
+            font-size: 1.3rem;
+            font-family: 'Georgia', serif;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background-color: #ebf5fb;
+            border-color: #3498db;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background-color: #d4efdf !important;
+            border-color: #27ae60 !important;
+            color: #145a32;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background-color: #f9d5d5 !important;
+            border-color: #e74c3c !important;
+            color: #78281f;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .next-btn {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.3rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background-color: #ca6f1e;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Classic Literature Mind Gym</h1>
+        <div class="subtitle">Keep Your Mind Sharp with Timeless Wisdom</div>
+    </header>
+
+    <div class="dashboard">
+        <div class="stat-box">
+            SCORE <span id="score-display" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+            MEDALS <span id="medal-count" class="stat-value">0 / 100</span>
+        </div>
+    </div>
+
+    <div id="status-banner" class="status-banner">
+        Current Level: Classical Literature & Novels (Unlock Shakespeare at 5,000 pts)
+    </div>
+
+    <div class="medal-box">
+        <div class="medal-title">Your Master Collection Progress (Max 100):</div>
+        <div id="medal-container" class="medal-container"></div>
+    </div>
+
+    <div class="quiz-area">
+        <div id="source-info" class="source-info">LOADING...</div>
+        <div id="question-text" class="question">Loading your mental challenge...</div>
+        <div id="options-container" class="options-grid"></div>
+    </div>
+
+    <div class="controls">
+        <button id="next-button" class="next-btn">Next Question &rarr;</button>
+    </div>
+</div>
+
+<script>
+    // --- QUESTION BANK ---
+    const classicalQuestions = [
+        {
+            source: "Pride and Prejudice — Jane Austen",
+            quote: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a ________.",
+            options: ["wife", "estate", "title", "reputation"],
+            answer: "wife"
+        },
+        {
+            source: "Moby-Dick — Herman Melville",
+            quote: "Call me ________. Some years ago—never mind how long precisely—having little or no money in my purse...",
+            options: ["Ishmael", "Ahab", "Starbuck", "Queequeg"],
+            answer: "Ishmael"
+        },
+        {
+            source: "The Great Gatsby — F. Scott Fitzgerald",
+            quote: "So we beat on, boats against the ________, borne back ceaselessly into the past.",
+            options: ["current", "tide", "wind", "storm"],
+            answer: "current"
+        },
+        {
+            source: "A Tale of Two Cities — Charles Dickens",
+            quote: "It was the ________ of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness...",
+            options: ["best", "first", "brightest", "epic"],
+            answer: "best"
+        },
+        {
+            source: "Frankenstein — Mary Shelley",
+            quote: "Beware; for I am fearless, and therefore ________.",
+            options: ["powerful", "monstrous", "immortal", "vulnerable"],
+            answer: "powerful"
+        },
+        {
+            source: "1984 — George Orwell",
+            quote: "Big Brother is ________ you.",
+            options: ["watching", "hunting", "guiding", "testing"],
+            answer: "watching"
+        },
+        {
+            source: "Jane Eyre — Charlotte Brontë",
+            quote: "I am no bird; and no net ensnares me; I am a free ________ human being with an independent will.",
+            options: ["independent", "mortal", "sovereign", "spirited"],
+            answer: "independent"
+        }
+    ];
+
+    const shakespeareQuestions = [
+        {
+            source: "Hamlet — William Shakespeare",
+            quote: "To be, or not to be, that is the ________.",
+            options: ["question", "answer", "dilemma", "choice"],
+            answer: "question"
+        },
+        {
+            source: "Romeo and Juliet — William Shakespeare",
+            quote: "What's in a ________? That which we call a rose by any other word would smell as sweet.",
+            options: ["name", "face", "title", "word"],
+            answer: "name"
+        },
+        {
+            source: "Macbeth — William Shakespeare",
+            quote: "By the pricking of my ________, something wicked this way comes.",
+            options: ["thumbs", "ears", "heart", "fingers"],
+            answer: "thumbs"
+        },
+        {
+            source: "The Tempest — William Shakespeare",
+            quote: "We are such stuff as ________ are made on, and our little life is rounded with a sleep.",
+            options: ["dreams", "shadows", "visions", "illusions"],
+            answer: "dreams"
+        },
+        {
+            source: "As You Like It — William Shakespeare",
+            quote: "All the world's a ________, and all the men and women merely players.",
+            options: ["stage", "pageant", "illusion", "dream"],
+            answer: "stage"
+        },
+        {
+            source: "Julius Caesar — William Shakespeare",
+            quote: "Cowards die many times before their deaths; the valiant never taste of ________ but once.",
+            options: ["death", "fear", "defeat", "sorrow"],
+            answer: "death"
+        }
+    ];
+
+    // --- GAME STATE ---
+    let score = 0;
+    let medalsCollected = 0;
+    const maxMedals = 100;
+    let currentQuestion = null;
+    let isShakespeareUnlocked = false;
+
+    // --- DOMContentLoaded EVENT (Fixes the loading freeze) ---
+    document.addEventListener('DOMContentLoaded', () => {
+        createMedalGrid();
+        loadNextQuestion();
+        
+        // Bind the button click event safely
+        document.getElementById('next-button').addEventListener('click', loadNextQuestion);
+    });
+
+    function createMedalGrid() {
+        const container = document.getElementById('medal-container');
+        if (!container) return;
+        container.innerHTML = '';
+        for (let i = 1; i <= maxMedals; i++) {
+            const slot = document.createElement('div');
+            slot.className = 'medal-slot';
+            slot.id = `medal-${i}`;
+            slot.innerText = '🏅';
+            slot.title = `Medal ${i}`;
+            container.appendChild(slot);
+        }
+    }
+
+    function loadNextQuestion() {
+        document.getElementById('next-button').style.display = 'none';
+        
+        if (score >= 5000 && !isShakespeareUnlocked) {
+            isShakespeareUnlocked = true;
+            const banner = document.getElementById('status-banner');
+            if (banner) {
+                banner.innerHTML = "🎉 EXCELLENT! Shakespearean Plays Unlocked!";
+                banner.style.backgroundColor = "#e8f8f5";
+                banner.style.borderLeftColor = "#2ecc71";
+            }
+        }
+
+        let activePool = [...classicalQuestions];
+        if (isShakespeareUnlocked) {
+            activePool = activePool.concat(shakespeareQuestions);
+        }
+
+        const randomIndex = Math.floor(Math.random() * activePool.length);
+        currentQuestion = activePool[randomIndex];
+
+        document.getElementById('source-info').innerText = currentQuestion.source;
+        document.getElementById('question-text').innerText = currentQuestion.quote;
+
+        const optionsContainer = document.getElementById('options-container');
+        if (!optionsContainer) return;
+        optionsContainer.innerHTML = '';
+
+        currentQuestion.options.forEach(option => {
+            const button = document.createElement('button');
+            button.className = 'option-btn';
+            button.innerText = option;
+            button.onclick = () => checkAnswer(button, option);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function checkAnswer(selectedButton, selectedOption) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (selectedOption === currentQuestion.answer) {
+            selectedButton.classList.add('correct');
+            updateScore(10);
+        } else {
+            selectedButton.classList.add('wrong');
+            buttons.forEach(btn => {
+                if (btn.innerText === currentQuestion.answer) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+
+        document.getElementById('next-button').style.display = 'block';
+    }
+
+    function updateScore(points) {
+        score += points;
+        document.getElementById('score-display').innerText = score;
+
+        const expectedMedals = Math.min(Math.floor(score / 100), maxMedals);
+
+        if (expectedMedals > medalsCollected) {
+            for (let i = medalsCollected + 1; i <= expectedMedals; i++) {
+                const medalSlot = document.getElementById(`medal-${i}`);
+                if (medalSlot) {
+                    medalSlot.classList.add('earned');
+                }
+            }
+            medalsCollected = expectedMedals;
+            document.getElementById('medal-count').innerText = `${medalsCollected} / ${maxMedals}`;
+        }
+    }
+</script>
+
+</body>
+</html>
