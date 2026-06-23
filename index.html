@@ -259,89 +259,29 @@
 </div>
 
 <script>
-    // --- QUESTION BANK ---
-    const classicalQuestions = [
-        {
-            source: "Pride and Prejudice — Jane Austen",
-            quote: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a ________.",
-            options: ["wife", "estate", "title", "reputation"],
-            answer: "wife"
-        },
-        {
-            source: "Moby-Dick — Herman Melville",
-            quote: "Call me ________. Some years ago—never mind how long precisely—having little or no money in my purse...",
-            options: ["Ishmael", "Ahab", "Starbuck", "Queequeg"],
-            answer: "Ishmael"
-        },
-        {
-            source: "The Great Gatsby — F. Scott Fitzgerald",
-            quote: "So we beat on, boats against the ________, borne back ceaselessly into the past.",
-            options: ["current", "tide", "wind", "storm"],
-            answer: "current"
-        },
-        {
-            source: "A Tale of Two Cities — Charles Dickens",
-            quote: "It was the ________ of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness...",
-            options: ["best", "first", "brightest", "epic"],
-            answer: "best"
-        },
-        {
-            source: "Frankenstein — Mary Shelley",
-            quote: "Beware; for I am fearless, and therefore ________.",
-            options: ["powerful", "monstrous", "immortal", "vulnerable"],
-            answer: "powerful"
-        },
-        {
-            source: "1984 — George Orwell",
-            quote: "Big Brother is ________ you.",
-            options: ["watching", "hunting", "guiding", "testing"],
-            answer: "watching"
-        },
-        {
-            source: "Jane Eyre — Charlotte Brontë",
-            quote: "I am no bird; and no net ensnares me; I am a free ________ human being with an independent will.",
-            options: ["independent", "mortal", "sovereign", "spirited"],
-            answer: "independent"
-        }
+    // --- EXTENDED QUESTION BANK (Grade 12 Level) ---
+    const classicalMasterList = [
+        { source: "Pride and Prejudice — Jane Austen", quote: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a ________.", options: ["wife", "estate", "title", "reputation"], answer: "wife" },
+        { source: "Moby-Dick — Herman Melville", quote: "Call me ________. Some years ago—never mind how long precisely—having little or no money in my purse...", options: ["Ishmael", "Ahab", "Starbuck", "Queequeg"], answer: "Ishmael" },
+        { source: "The Great Gatsby — F. Scott Fitzgerald", quote: "So we beat on, boats against the ________, borne back ceaselessly into the past.", options: ["current", "tide", "wind", "storm"], answer: "current" },
+        { source: "A Tale of Two Cities — Charles Dickens", quote: "It was the ________ of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness...", options: ["best", "first", "brightest", "epic"], answer: "best" },
+        { source: "Frankenstein — Mary Shelley", quote: "Beware; for I am fearless, and therefore ________.", options: ["powerful", "monstrous", "immortal", "vulnerable"], answer: "powerful" },
+        { source: "1984 — George Orwell", quote: "Big Brother is ________ you.", options: ["watching", "hunting", "guiding", "testing"], answer: "watching" },
+        { source: "Jane Eyre — Charlotte Brontë", quote: "I am no bird; and no net ensnares me; I am a free ________ human being with an independent will.", options: ["independent", "mortal", "sovereign", "spirited"], answer: "independent" },
+        { source: "The Picture of Dorian Gray — Oscar Wilde", quote: "The only way to get rid of a ________ is to yield to it. Resist it, and your soul grows sick with longing...", options: ["temptation", "secret", "sin", "shadow"], answer: "temptation" },
+        { source: "Heart of Darkness — Joseph Conrad", quote: "The mind of man is capable of anything—because everything is in it, all the past as well as all the ________.", options: ["future", "truth", "illusion", "darkness"], answer: "future" },
+        { source: "Wuthering Heights — Emily Brontë", quote: "He's more myself than I am. Whatever our ________ are made of, his and mine are the same.", options: ["souls", "hearts", "minds", "dreams"], answer: "souls" }
     ];
 
-    const shakespeareQuestions = [
-        {
-            source: "Hamlet — William Shakespeare",
-            quote: "To be, or not to be, that is the ________.",
-            options: ["question", "answer", "dilemma", "choice"],
-            answer: "question"
-        },
-        {
-            source: "Romeo and Juliet — William Shakespeare",
-            quote: "What's in a ________? That which we call a rose by any other word would smell as sweet.",
-            options: ["name", "face", "title", "word"],
-            answer: "name"
-        },
-        {
-            source: "Macbeth — William Shakespeare",
-            quote: "By the pricking of my ________, something wicked this way comes.",
-            options: ["thumbs", "ears", "heart", "fingers"],
-            answer: "thumbs"
-        },
-        {
-            source: "The Tempest — William Shakespeare",
-            quote: "We are such stuff as ________ are made on, and our little life is rounded with a sleep.",
-            options: ["dreams", "shadows", "visions", "illusions"],
-            answer: "dreams"
-        },
-        {
-            source: "As You Like It — William Shakespeare",
-            quote: "All the world's a ________, and all the men and women merely players.",
-            options: ["stage", "pageant", "illusion", "dream"],
-            answer: "stage"
-        },
-        {
-            source: "Julius Caesar — William Shakespeare",
-            quote: "Cowards die many times before their deaths; the valiant never taste of ________ but once.",
-            options: ["death", "fear", "defeat", "sorrow"],
-            answer: "death"
-        }
+    const shakespeareMasterList = [
+        { source: "Hamlet — William Shakespeare", quote: "To be, or not to be, that is the ________.", options: ["question", "answer", "dilemma", "choice"], answer: "question" },
+        { source: "Romeo and Juliet — William Shakespeare", quote: "What's in a ________? That which we call a rose by any other word would smell as sweet.", options: ["name", "face", "title", "word"], answer: "name" },
+        { source: "Macbeth — William Shakespeare", quote: "By the pricking of my ________, something wicked this way comes.", options: ["thumbs", "ears", "heart", "fingers"], answer: "thumbs" },
+        { source: "The Tempest — William Shakespeare", quote: "We are such stuff as ________ are made on, and our little life is rounded with a sleep.", options: ["dreams", "shadows", "visions", "illusions"], answer: "dreams" },
+        { source: "As You Like It — William Shakespeare", quote: "All the world's a ________, and all the men and women merely players.", options: ["stage", "pageant", "illusion", "dream"], answer: "stage" },
+        { source: "Julius Caesar — William Shakespeare", quote: "Cowards die many times before their deaths; the valiant never taste of ________ but once.", options: ["death", "fear", "defeat", "sorrow"], answer: "death" },
+        { source: "King Lear — William Shakespeare", quote: "Nothing will come of nothing: speak ________.", options: ["again", "truth", "less", "softly"], answer: "again" },
+        { source: "Othello — William Shakespeare", quote: "O, beware, my lord, of ________; it is the green-eyed monster which doth mock the meat it feeds on.", options: ["jealousy", "treason", "revenge", "vanity"], answer: "jealousy" }
     ];
 
     // --- GAME STATE ---
@@ -351,12 +291,14 @@
     let currentQuestion = null;
     let isShakespeareUnlocked = false;
 
-    // --- DOMContentLoaded EVENT (Fixes the loading freeze) ---
+    // Active Pools for tracking non-repeating state
+    let activePool = [];
+
+    // --- DOMContentLoaded EVENT ---
     document.addEventListener('DOMContentLoaded', () => {
         createMedalGrid();
+        refillAndShufflePool(); // Initialize the dynamic pool
         loadNextQuestion();
-        
-        // Bind the button click event safely
         document.getElementById('next-button').addEventListener('click', loadNextQuestion);
     });
 
@@ -374,9 +316,28 @@
         }
     }
 
+    // Dynamic Refill & Shuffle Algorithm (Prevents repetition)
+    function refillAndShufflePool() {
+        // 1. Build master list based on current milestones
+        let masterList = [...classicalMasterList];
+        if (isShakespeareUnlocked) {
+            masterList = masterList.concat(shakespeareMasterList);
+        }
+
+        // 2. Clone the array into active pool
+        activePool = [...masterList];
+
+        // 3. Fisher-Yates Shuffle Algorithm
+        for (let i = activePool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [activePool[i], activePool[j]] = [activePool[j], activePool[i]];
+        }
+    }
+
     function loadNextQuestion() {
         document.getElementById('next-button').style.display = 'none';
         
+        // Check Unlock Milestone
         if (score >= 5000 && !isShakespeareUnlocked) {
             isShakespeareUnlocked = true;
             const banner = document.getElementById('status-banner');
@@ -385,15 +346,17 @@
                 banner.style.backgroundColor = "#e8f8f5";
                 banner.style.borderLeftColor = "#2ecc71";
             }
+            // Trigger an immediate refill to blend Shakespeare into the active rotation
+            refillAndShufflePool();
         }
 
-        let activePool = [...classicalQuestions];
-        if (isShakespeareUnlocked) {
-            activePool = activePool.concat(shakespeareQuestions);
+        // Safety Catch: If pool is empty, refill and reshuffle
+        if (activePool.length === 0) {
+            refillAndShufflePool();
         }
 
-        const randomIndex = Math.floor(Math.random() * activePool.length);
-        currentQuestion = activePool[randomIndex];
+        // Pull the LAST element from shuffled array (guarantees O(1) efficiency & no duplication)
+        currentQuestion = activePool.pop();
 
         document.getElementById('source-info').innerText = currentQuestion.source;
         document.getElementById('question-text').innerText = currentQuestion.quote;
